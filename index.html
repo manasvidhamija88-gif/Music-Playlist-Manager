@@ -1,0 +1,253 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raaga — Music Playlist Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+ 
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-mark">♪</div>
+      <span class="logo-name">RAAGA</span>
+    </div>
+    <div class="search-wrap">
+      <svg class="s-icon" viewBox="0 0 20 20" fill="none" width="16" height="16">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M15 15l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+      <input class="search" placeholder="Search songs, artists…">
+    </div>
+    <div class="nav-right">
+      <button class="pill-btn">Sign In</button>
+      <div class="avatar">R</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">✦ Your Personal Stage</div>
+      <h1 class="hero-heading">Feel Every<br><em>Beat.</em></h1>
+      <p class="hero-sub">Curate playlists, discover artists,<br>live in the music.</p>
+    </div>
+    <div class="create-card">
+      <div class="create-card-top">
+        <span class="create-tag">✦ New Playlist</span>
+      </div>
+      <p class="create-hint">Give it a name and hit Create</p>
+      <input id="name" class="playlist-input" placeholder="e.g. Late Night Drives…">
+      <button class="glow-btn" onclick="createPlaylist()">
+        Create Playlist
+        <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ARTISTS -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Popular Artists</h2>
+      <span class="section-pill">Trending India</span>
+    </div>
+    <div class="artist-row">
+
+      <div class="artist-card" style="--ac:#f97316">
+        <div class="artist-photo">
+          <img src="arjit singh.png" alt="Arijit Singh">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Arijit Singh</p>
+        <p class="artist-genre">Bollywood Soul</p>
+      </div>
+
+      <div class="artist-card" style="--ac:#a78bfa">
+        <div class="artist-photo">
+          <img src="neha kakkar.jpg" alt="Neha Kakkar">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Neha Kakkar</p>
+        <p class="artist-genre">Pop · Indie</p>
+      </div>
+
+      <div class="artist-card" style="--ac:#34d399">
+        <div class="artist-photo">
+          <img src="atif aslam.jpg" alt="Atif Aslam">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Atif Aslam</p>
+        <p class="artist-genre">Pakistani Rock</p>
+      </div>
+
+      <div class="artist-card" style="--ac:#fb7185">
+        <div class="artist-photo">
+          <img src="shreya ghoshal.jpg" alt="Shreya Ghoshal">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Shreya Ghoshal</p>
+        <p class="artist-genre">Classical Fusion</p>
+      </div>
+
+      <div class="artist-card" style="--ac:#fbbf24">
+        <div class="artist-photo">
+          <img src="badshah.jpg" alt="Badshah">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Badshah</p>
+        <p class="artist-genre">Hip-Hop · Rap</p>
+      </div>
+
+      <div class="artist-card" style="--ac:#38bdf8">
+        <div class="artist-photo">
+          <img src="darshan raval.jpg" alt="Darshan Raval">
+          <div class="play-overlay">▶</div>
+        </div>
+        <p class="artist-name">Darshan Raval</p>
+        <p class="artist-genre">Indie · Pop</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PLAYLISTS -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Your Playlists</h2>
+      <span class="section-pill" id="playlist-count">1 playlist</span>
+    </div>
+    <div id="list" class="playlist-grid"><div class="playlist-card" style="--ac: #f97316; animation-delay: 0s;">
+          <div class="card-accent-bar"></div>
+          <div class="card-top">
+            <div class="card-letter">M</div>
+            <div class="card-header-info">
+              <div class="card-name">Manasvi</div>
+              <div class="card-meta">0 songs</div>
+            </div>
+            <div class="waveform">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="song-list"><p class="no-songs">No songs yet</p></div>
+          <button class="add-btn" onclick="addSong(0)">
+            <span>+</span> Add Song
+          </button></div></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">RAAGA</div>
+    <p class="footer-text">© 2026 Raaga · Built for music lovers</p>
+    <div class="footer-notes">♩ ♪ ♫ ♬</div>
+  </footer>
+
+  <script>
+    const COLORS = [
+      { ac: '#f97316' }, { ac: '#a78bfa' }, { ac: '#34d399' },
+      { ac: '#fb7185' }, { ac: '#38bdf8' }, { ac: '#fbbf24' }
+    ];
+
+    async function createPlaylist() {
+      const inp = document.getElementById('name');
+      const name = inp.value.trim();
+      if (!name) {
+        inp.classList.add('err');
+        setTimeout(() => inp.classList.remove('err'), 600);
+        return;
+      }
+      await fetch('http://127.0.0.1:5000/create_playlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      inp.value = '';
+      loadPlaylists();
+    }
+
+    async function addSong(index) {
+      const title = prompt('Song title:');
+      if (!title) return;
+      const artist = prompt('Artist name:');
+      if (!artist) return;
+      await fetch('http://127.0.0.1:5000/add_song', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, artist, index })
+      });
+      loadPlaylists();
+    }
+
+    async function deleteSong(pIndex, sIndex) {
+      await fetch('http://127.0.0.1:5000/delete_song', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ playlist_index: pIndex, song_index: sIndex })
+      });
+      loadPlaylists();
+    }
+
+    async function loadPlaylists() {
+      const res = await fetch('http://127.0.0.1:5000/get_playlists');
+      const data = await res.json();
+      const list = document.getElementById('list');
+      const countEl = document.getElementById('playlist-count');
+      countEl.textContent = `${data.length} playlist${data.length !== 1 ? 's' : ''}`;
+      list.innerHTML = '';
+
+      if (data.length === 0) {
+        list.innerHTML = `<div class="empty"><div class="empty-icon">♪</div><p>No playlists yet — create one above!</p></div>`;
+        return;
+      }
+
+      data.forEach((p, pIndex) => {
+        const c = COLORS[pIndex % COLORS.length];
+        const card = document.createElement('div');
+        card.className = 'playlist-card';
+        card.style.setProperty('--ac', c.ac);
+        card.style.animationDelay = `${pIndex * 0.08}s`;
+
+        const songs = p.songs.map((s, sIndex) => `
+          <div class="song-row">
+            <span class="song-num">${String(sIndex + 1).padStart(2, '0')}</span>
+            <div class="song-info">
+              <span class="song-title">${s.title}</span>
+              <span class="song-artist">${s.artist}</span>
+            </div>
+            <button class="del-btn" onclick="deleteSong(${pIndex},${sIndex})">✕</button>
+          </div>`).join('');
+
+        card.innerHTML = `
+          <div class="card-accent-bar"></div>
+          <div class="card-top">
+            <div class="card-letter">${p.name.charAt(0).toUpperCase()}</div>
+            <div class="card-header-info">
+              <div class="card-name">${p.name}</div>
+              <div class="card-meta">${p.songs.length} song${p.songs.length !== 1 ? 's' : ''}</div>
+            </div>
+            <div class="waveform">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="song-list">${songs || '<p class="no-songs">No songs yet</p>'}</div>
+          <button class="add-btn" onclick="addSong(${pIndex})">
+            <span>+</span> Add Song
+          </button>`;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('name').addEventListener('keydown', e => {
+      if (e.key === 'Enter') createPlaylist();
+    });
+
+    loadPlaylists();
+  </script>
+
+
+</body></html>
